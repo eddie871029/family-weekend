@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>This Weekend｜12/5–12/6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --panel:#111113; --panel2:#1d1d1f; --ink:#f5f5f7; --muted:#86868b; --line:#2a2a2d;
+  --blue:#2997ff; --g1:#ff9a3c; --g2:#ff4f8b; --g3:#a35cff; --g4:#2997ff; --green:#30d158;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang TC","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;letter-spacing:-.01em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.slide{padding:clamp(72px,14vh,140px) 0;border-bottom:1px solid #111}
+.kicker{font-size:clamp(15px,2vw,21px);font-weight:700;color:var(--muted);margin:0 0 10px}
+.mega{font-size:clamp(52px,12vw,124px);font-weight:800;line-height:1.02;letter-spacing:-.045em;margin:0}
+.big{font-size:clamp(36px,7vw,72px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 18px}
+.grad{background:linear-gradient(90deg,var(--g1),var(--g2) 45%,var(--g3) 75%,var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad2{background:linear-gradient(90deg,#30d158,#2997ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(19px,2.6vw,28px);font-weight:600;color:var(--muted);max-width:760px;margin:22px 0 0;line-height:1.35}
+.lede b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:56px}
+.stat{background:var(--panel);border-radius:24px;padding:26px 26px 24px}
+.stat .lbl{color:var(--muted);font-size:15px;font-weight:600}
+.stat .num{font-size:clamp(38px,6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 2px}
+.stat .sub{color:var(--muted);font-size:14px}
+.foot-note{color:#6e6e73;font-size:13px;margin-top:14px}
+
+/* timeline */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:40px}
+.day{background:var(--panel);border-radius:28px;padding:30px}
+.day h3{font-size:28px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+.day .theme{color:var(--muted);font-weight:600;margin:0 0 18px}
+.row{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.row time{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.tip{background:var(--panel);border-radius:22px;padding:22px 24px;color:var(--muted);font-size:16px}
+.tip b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+
+/* region switch */
+.seg{display:inline-flex;background:var(--panel2);border-radius:999px;padding:4px;gap:2px;margin:34px 0 8px;position:sticky;top:12px;z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.seg label{padding:9px clamp(14px,3vw,26px);border-radius:999px;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer;transition:.2s}
+input[name=r]{position:absolute;opacity:0;pointer-events:none}
+#r1:checked~.seg label[for=r1],#r2:checked~.seg label[for=r2],#r3:checked~.seg label[for=r3],#r4:checked~.seg label[for=r4]{background:var(--ink);color:#000}
+.region{display:none}
+#r1:checked~#p1,#r2:checked~#p2,#r3:checked~#p3,#r4:checked~#p4{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cat{margin-top:46px}
+.cat h4{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.025em;margin:0 0 16px}
+.cat h4 span{color:var(--muted);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border-radius:24px;padding:24px;display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:scale(1.015)}
+.card .when{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--g1);text-transform:uppercase}
+.card h5{font-size:22px;font-weight:800;margin:6px 0 8px;letter-spacing:-.02em;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card p b{color:var(--ink);font-weight:600}
+.card .meta{margin-top:12px;font-size:13px;color:#6e6e73}
+.card a{margin-top:auto;padding-top:14px;color:var(--blue);text-decoration:none;font-size:15px;font-weight:600}
+.card a:hover{text-decoration:underline}
+.card.hero{background:linear-gradient(145deg,#1d1d1f,#2a1530 60%,#0f1d33)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px;margin:10px 6px 0 0}
+.badge.hot{border-color:transparent;background:var(--ink);color:#000}
+
+/* next */
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:40px}
+.next .card .when{color:var(--green)}
+footer{padding:60px 0 80px;color:#6e6e73;font-size:13px}
+footer a{color:#86868b}
+footer ul{padding-left:18px;columns:2;column-gap:32px}
+@media(max-width:600px){footer ul{columns:1}.row{grid-template-columns:62px 1fr}}
+</style>
+</head>
+<body>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">12 月 5 日 – 12 月 6 日 · 第 8 期</p>
+  <h1 class="mega">This<br><span class="grad">Weekend.</span></h1>
+  <p class="lede">12 月的暖冬週末，新竹聖誕季正式點燈。<b>週六上午去新竹公園玩科學節，傍晚在護城河逛聖誕市集、看州廳點燈；週日避開馬拉松交管，往大湖採草莓。</b>白天近 30°，防曬比外套更重要。</p>
+  <div class="stats">
+    <div class="stat"><div class="lbl">週六</div><div class="num">29°</div><div class="sub">北部約 19–29° · 晴到多雲，降雨機率低；早晚溫差大</div></div>
+    <div class="stat"><div class="lbl">週日</div><div class="num">30°</div><div class="sub">北部約 20–30° · 晴到多雲；大台北局部可能超過 33°</div></div>
+    <div class="stat"><div class="lbl">哥哥</div><div class="num">5 歲</div><div class="sub">適合：科學攤位集章、無人機足球、採草莓</div></div>
+    <div class="stat"><div class="lbl">弟弟</div><div class="num">3 歲</div><div class="sub">適合：看聖誕燈、街頭表演、高架草莓園</div></div>
+  </div>
+  <p class="foot-note">天氣依 12/2–12/3 媒體引述中央氣象署預報（新竹無單獨數字，以北部預報為參考）。下週二 12/8 起鋒面接近、東北季風增強，北部轉涼有雨。出門前請再確認中央氣象署。</p>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">私房推薦</p>
+  <h2 class="big">白天玩科學，<span class="grad">晚上看點燈。</span></h2>
+  <div class="days">
+    <div class="day">
+      <h3>週六 12/5</h3><p class="theme">新竹市科學節 × FUN 聖誕點燈</p>
+      <div class="row"><time>09:45</time><span>開車到新竹公園一帶（公園周邊停車場，越晚越難停）。帶水、帽子、防曬</span></div>
+      <div class="row"><time>10:00</time><span>科學節「風起實驗室」：新竹公園 15 攤科學市集，集滿 5 章換小禮物；哥哥可去風 Livehouse 看無人機足球、機器狗。部分體驗需在 Accupass 報名，開放時間以官方公告為準</span></div>
+      <div class="row"><time>12:00</time><span>附近吃午餐後回家</span></div>
+      <div class="row"><time>12:45</time><span>兩兄弟午睡</span></div>
+      <div class="row"><time>15:45</time><span>出發到市區，停東門市場或州廳周邊停車場；當晚點燈人潮多，提早停好</span></div>
+      <div class="row"><time>16:15</time><span>護城河畔「FUN 聖誕」假日市集（15:00–20:00），邊逛邊吃點晚餐</span></div>
+      <div class="row"><time>18:00</time><span>新竹州廳前廣場點燈儀式，接著看整點光雕；東門城有約 7 公尺的皮卡聖誕裝置</span></div>
+      <div class="row"><time>19:00</time><span>看完第一場光雕就回家，弟弟早點洗澡睡覺</span></div>
+    </div>
+    <div class="day">
+      <h3>週日 12/6</h3><p class="theme">大湖採草莓 × 湳雅繪本派對</p>
+      <div class="row"><time>08:15</time><span>走國道一號南下往大湖（約 1 小時），避開新竹市區馬拉松交管</span></div>
+      <div class="row"><time>09:30</time><span>選一家高架草莓園，弟弟不用彎腰、哥哥自己剪；早上果最多、也比較涼。價格以各園現場公告為準</span></div>
+      <div class="row"><time>11:15</time><span>大湖吃午餐，買一支草莓冰淇淋</span></div>
+      <div class="row"><time>12:30</time><span>回程，車上午睡；到家接著睡</span></div>
+      <div class="row"><time>14:45</time><span>開車到遠雄湳雅廣場（室內停車場）</span></div>
+      <div class="row"><time>15:00</time><span>「感心聖誕季」繪本故事派對（免費，場次以商場公告為準），室內有冷氣，大熱天剛好</span></div>
+      <div class="row"><time>16:30</time><span>到附近公園再跑一下，早點回家吃晚餐，明天上班上學</span></div>
+    </div>
+  </div>
+  <div class="tips">
+    <div class="tip"><b>週日上午馬拉松交管</b>新竹城市馬拉松 06:00 樹林頭公園起跑。東大路二段部分路段 00:00–13:00 雙向封閉，南寮大道 06:00–12:00、中正路部分路段 05:30–08:30 管制，公車也會改道；週日上午避開新竹市區與南寮。</div>
+    <div class="tip"><b>12 月的暖冬</b>白天 28–30°、早晚約 20°，大太陽下排隊和採果容易熱，帶水、帽子和防曬；傍晚看點燈再加件薄外套。下週二起轉涼下雨。</div>
+    <div class="tip"><b>草莓剛開園</b>多數大湖草莓園 11 月中後陸續開放，果量每天依天氣和人潮變動；出發前先打電話問今天還有沒有得採。</div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">分區推薦</p>
+  <h2 class="big">往哪走，<span class="grad2">都好玩。</span></h2>
+
+  <input type="radio" name="r" id="r1" checked>
+  <input type="radio" name="r" id="r2">
+  <input type="radio" name="r" id="r3">
+  <input type="radio" name="r" id="r4">
+  <div class="seg">
+    <label for="r1">新竹</label><label for="r2">桃園</label><label for="r3">台北</label><label for="r4">苗栗</label>
+  </div>
+
+  <!-- 新竹 -->
+  <div class="region" id="p1">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">12/5 – 12/31 · 每晚 17:00–22:00 · 12/5 18:00 點燈</div><h5>2026 新竹 FUN 聖誕</h5>
+          <p>新竹州廳與新竹火車站站前廣場。<b>州廳、車站雙古蹟光雕</b>（18:00 起每整點一場，末場 21:50）、約 8 公尺「風城星光」聖誕樹、東門城皮卡聖誕裝置與護城河燈飾。<b>12/5–12/6 護城河畔有假日聖誕市集（15:00–20:00）</b>。費用以官方公告為準。</p>
+          <div><span class="badge hot">本週主打</span><span class="badge">聖誕點燈</span></div>
+          <a href="https://wekengo.tw/event/xhHHoC/2026-xin-zhu-fun-sheng-dan" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/5 – 12/6 · 部分需報名</div><h5>新竹市科學節「風起實驗室」</h5>
+          <p>新竹公園 15 攤科學市集（昆蟲、顯微鏡、電路、無人機），集 5 章換小禮物；風 Livehouse 有無人機足球、機器狗、空氣砲等 6 項互動體驗，戶外舞台有馬戲與街頭表演。時間與費用以官方公告為準。</p>
+          <a href="https://www.bigmedia.com.tw/article/1796124771401" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/6 週日 · 15:00</div><h5>遠雄湳雅廣場 繪本故事派對</h5>
+          <p>「感心聖誕季」聖誕主題繪本說故事，室內活動，大熱天或傍晚的好選擇；費用與場次以商場公告為準。</p>
+          <a href="https://wekengo.tw/event/xBPDoC/gan-xin-sheng-dan-ji-hui-ben-gu-shi-pai-dui" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">11/28 – 2027/1/3 · 週末 09:00–18:00</div><h5>六福村 SNOOPY 耶誕祭</h5>
+          <p>關西六福村，SNOOPY 家族在美西廣場與大街出沒、聖誕老公公拍照，每天 14:00 遊行（週二除外），週末 12:30 有聖誕表演。票價以官方公告為準。</p>
+          <a href="https://supertaste.tvbs.com.tw/travel/362624" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 12/14 · 免費</div><h5>巨城「阿 Mall 聖誕驚喜見面會」</h5>
+          <p>Big City 遠東巨城 1F 噴水池廣場聖誕樹區，免報名，指定日舉行；場次時間以商場公告為準。</p>
+          <a href="https://wekengo.tw/event/OoimJL/a-mall-sheng-dan-jing-xi-jian-mian-hui" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">東區 · 遊戲場・草地</div><h5>新竹公園</h5><p>麗池旁有遊戲場和大樹蔭，這週末配科學節市集一起玩；隔壁就是新竹市立動物園。常設景點。</p></div>
+        <div class="card"><div class="when">竹北 · 大草地・滑步車</div><h5>新瓦屋客家文化保存區</h5><p>老聚落周邊草地寬、步道平，騎滑步車和丟球都很適合；週末偶有市集。常設景點。</p></div>
+        <div class="card"><div class="when">竹北 · 河濱步道・自行車道</div><h5>頭前溪豆腐岩</h5><p>沿頭前溪的自行車道平坦，傍晚河邊有風；兒童注意與自行車分道。常設景點。</p></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">竹北 · 聖誕佈置</div><h5>新竹喜來登大飯店</h5><p>聖誕季大廳有佈置，12/5 傍晚還有聖誕獻詩；到湳雅廣場、巨城都近。專案以官方公告為準。</p></div>
+        <div class="card"><div class="when">關西 · 配 SNOOPY 耶誕祭</div><h5>六福莊生態渡假旅館</h5><p>窗外就是動物，隔天直接進六福村看耶誕遊行；票券組合以官方公告為準。</p></div>
+        <div class="card"><div class="when">市區 · 配州廳點燈</div><h5>新竹福華大飯店</h5><p>中正路上，晚上看完光雕走回房間就好，不用找停車位。親子方案以官方公告為準。</p></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">聖誕季 · 市區</div><h5>州廳・車站光雕</h5><p>整點光雕 18:00 開始，第一場最適合小小孩；車站光雕到 12/31、州廳到 12/29。</p></div>
+        <div class="card"><div class="when">初冬 · 關西</div><h5>關西仙草田・花海</h5><p>關西仙草田與波斯菊花海，12/12–12/13 有仙草節與在地農產市集；花況以現場為準。</p>
+          <a href="https://news.cts.com.tw/cna/local/202611/202611243104783.html" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">季風季 · 南寮</div><h5>南寮放風箏</h5><p>這週末風不大、天氣熱，風箏比較難飛，改到下週東北季風回來再去；週日上午有馬拉松交管。</p></div>
+      </div></div>
+  </div>
+
+  <!-- 桃園 -->
+  <div class="region" id="p2">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">12/5 – 12/20 · 09:00–17:00 · 免費入園</div><h5>2026 桃園仙草嘉年華</h5>
+          <p>楊梅休閒農業區（遊客中心對面花田），<b>紫色仙草花海加上佩佩豬主題拍照區</b>，週末有佩佩豬見面會（線上限量報名）、食農 DIY（10:00–12:00、13:00–15:00，桃園市民卡 App 報名）。連假與週末有免費接駁車，約 20 分鐘一班。</p>
+          <div><span class="badge hot">本週主打</span><span class="badge">花海・佩佩豬</span></div>
+          <a href="https://wekengo.tw/event/ScyRIs/2026-xian-cao-jia-nian-hua" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/5 – 12/6 · 12:00–20:00 · 免費</div><h5>12 月海沐聖誕節</h5>
+          <p>桃園展演中心 XPLUS 童藝基地前廣場，親子 DIY、聖誕手作與互動體驗；之後 12/19–20、12/26–27 還有。</p>
+          <a href="https://wekengo.tw/event/kgBRKT/12-yue-hai-mu-sheng-dan-jie-nuan-nuan-dong-ri-sheng-dan-xiao" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/6 週日 · 需報名</div><h5>《生氣王子》親子繪本音樂會</h5>
+          <p>漫響室內樂團，桃園展演中心展演廳；可以接著去前廣場的海沐聖誕節。時間與票價以官方公告為準。</p>
+          <a href="https://wekengo.tw/event/AbdHs1/man-xiang-shi-nei-le-tuan-sheng-qi-wang-zi-qin-zi-hui-ben-yi" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/5 – 12/20 · 免費 · 免報名</div><h5>FOCASA 馬戲團《馬戲探險家》</h5>
+          <p>桃園藝術巡演楊梅場，富岡火車站前，可以和仙草嘉年華排同一天；演出時間以官方公告為準。</p>
+          <a href="https://wekengo.tw/event/QZf3A4/2026-tao-yuan-yi-shu-xun-yan-yang-mei-chang-focasa-ma-xi-tua" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/6 週日 · 免費 · 需報名</div><h5>《翻轉孩子未來 希望劇場》兒童劇</h5>
+          <p>桃園市立圖書館總館的公益兒童劇場；場次與適齡以官方公告為準。</p>
+          <a href="https://wekengo.tw/event/UgFzLW/zong-guan-huo-dong-fan-zhuan-hai-zi-wei-lai-xi-wang-ju-chang" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">桃園區 · 遊戲場・跑步</div><h5>陽明運動公園</h5><p>大型遊戲場、草地和環狀步道，市區好停車。常設景點。</p></div>
+        <div class="card"><div class="when">平鎮 · 草地・遊具</div><h5>新勢公園</h5><p>平鎮的大公園，有兒童遊具和草地；12/5 有親子慈善園遊會（需報名）。常設景點。</p></div>
+        <div class="card"><div class="when">大溪 · 自行車道・湖畔</div><h5>中庄調整池</h5><p>環湖自行車道平坦，滑步車和小腳踏車都好騎，草地可以野餐。常設景點。</p></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">楊梅 · 配仙草嘉年華</div><h5>埔心牧場</h5><p>就在楊梅，有動物互動與草地，隔天接仙草花海；住宿與露營方案以官方公告為準。</p></div>
+        <div class="card"><div class="when">中壢 · 配華泰聖誕村</div><h5>桃園喜來登酒店</h5><p>離華泰名品城「飄雪聖誕村」近，晚上看完不用趕路；親子專案以官方公告為準。</p></div>
+        <div class="card"><div class="when">中壢 · 溫泉</div><h5>南方莊園</h5><p>有兒童戲水池與室內遊戲室，下週轉涼後泡湯更舒服。設施以官方公告為準。</p></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">12 月限定 · 楊梅</div><h5>仙草花海</h5><p>紫色花田一年只開這段時間，上午光線最好，人也比較少。</p></div>
+        <div class="card"><div class="when">11/17 – 2027/1/3 · 11:00 起</div><h5>華泰名品城飄雪聖誕村</h5><p>園區大道的聖誕佈置，傍晚亮燈最好看；費用以官方公告為準。</p></div>
+        <div class="card"><div class="when">初冬 · 大溪</div><h5>石門水庫楓紅</h5><p>12 月是楓紅高峰期，配溪洲公園或中庄調整池一起走。常設景點。</p></div>
+      </div></div>
+  </div>
+
+  <!-- 台北 -->
+  <div class="region" id="p3">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">12/5 09:00 – 12/6 16:00 · 免費</div><h5>古韻新玩・六藝親子嘉年華</h5>
+          <p>臺北孔廟（大龍街 275 號），<b>無人機足球、兒童電動車考照、臉部彩繪、舞台表演</b>多數免闖關卡、現場排隊即可；闖關卡可線上預約（上午場 10:00 前、下午場 14:00 前領卡），完成可換限量小禮物。捷運圓山站步行約 10 分鐘。</p>
+          <div><span class="badge hot">本週主打</span><span class="badge">闖關體驗</span></div>
+          <a href="https://wekengo.tw/event/P9CDNM/gu-yun-xin-wan-liu-yi-qin-zi-jia-nian-hua-mian-fei-ru-chang" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/4 – 12/6 · 13:00–19:00 · 免費</div><h5>森之市 森誕小村 台北場</h5>
+          <p>臺北表演藝術中心戶外廣場，約 200 攤手作與 30 個美食品牌，捷運劍潭站；推車可以進，但人多時要小心。</p>
+          <a href="https://supertaste.tvbs.com.tw/pack/362751" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">市集 12/4 – 12/6 · 燈區至 12/27 每晚 17:30 起</div><h5>新北歡樂耶誕城・德國耶誕市集</h5>
+          <p>板橋新北市民廣場，市集 11:00 開，這週末有聖誕老公公見面會；燈區免費。建議搭高鐵或台鐵到板橋站。</p>
+          <a href="https://www.myhousing.com.tw/l/l04/311243/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/3 – 2027/1/1 · 每晚 17:00–22:00</div><h5>2026 臺北耶誕愛無限</h5>
+          <p>大安森林公園與捷運大安森林公園站陽光大廳的聖誕燈飾，白天公園放電、傍晚看燈。</p>
+          <a href="https://www.myhousing.com.tw/l/l04/311243/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/5 – 12/6 · 免費 · 需報名</div><h5>2026 種子生活節</h5>
+          <p>臺北市客家文化主題公園，草地市集與生活體驗；時間與內容以官方公告為準。</p>
+          <a href="https://wekengo.tw/event/H714Vt/mian-fei-ru-chang-xiang-liao-mi-di-jiu-pai-dui-shi-jie-xiang" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">大安 · 遊戲場・草地</div><h5>大安森林公園</h5><p>兒童遊戲場、大草地、看松鼠，傍晚接耶誕燈飾。常設景點。</p></div>
+        <div class="card"><div class="when">萬華 · 大型遊具</div><h5>青年公園</h5><p>遊戲場大、分齡設施齊全，場地平坦好推車。常設景點。</p></div>
+        <div class="card"><div class="when">中山 · 草地・跑步</div><h5>花博公園圓山園區</h5><p>從孔廟走過去就到，草地大好奔跑；下週這裡有德國聖誕市集。常設景點。</p></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">板橋 · 配新北耶誕城</div><h5>板橋凱撒大飯店</h5><p>就在板橋車站旁，晚上看完耶誕城走回房間；親子專案以官方公告為準。</p></div>
+        <div class="card"><div class="when">大安 · 配耶誕愛無限</div><h5>台北福華大飯店</h5><p>步行可到大安森林公園，看完燈不用開車；房型以官方公告為準。</p></div>
+        <div class="card"><div class="when">北投 · 溫泉</div><h5>北投老爺酒店</h5><p>房內湯池小孩也方便，下週轉涼正好；兒童泡湯規定以官方公告為準。</p></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">聖誕季 · 板橋</div><h5>新北耶誕城燈區</h5><p>熱氣球主燈、萬坪公園「森林萌遊會」，越晚人越多，天剛黑去最輕鬆。</p></div>
+        <div class="card"><div class="when">至 12/13 · 士林</div><h5>士林官邸菊展</h5><p>菊展最後兩週，上午人少、花園好推車；開放時間以官方公告為準。</p></div>
+        <div class="card"><div class="when">轉涼後 · 北投</div><h5>北投溫泉散步</h5><p>北投公園、溫泉博物館一路走；地熱谷只能看不能碰。常設景點。</p></div>
+      </div></div>
+  </div>
+
+  <!-- 苗栗 -->
+  <div class="region" id="p4">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">2026/11/14 – 2027/4/30 · 各園時間不同</div><h5>大湖草莓季</h5>
+          <p>大湖草莓園 11 月中起陸續開園，<b>高架草莓園不用彎腰，最適合小小孩</b>；也有白草莓等品種，依各園現況。採果價格與開放時間以各園公告為準，出發前先電話確認果量。</p>
+          <div><span class="badge hot">本週主打</span><span class="badge">採果</span></div>
+          <a href="https://new-reporter.com/news/335215" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/5 週六 · 15:00 起 · 免費</div><h5>苗栗市歲末藝文嘉年華</h5>
+          <p>苗栗巨蛋體育館與西側廣場市集，三個主題拍照區集章可換苗栗幣；晚上是火舞與樂團演出，偏大人，帶小孩逛下午場就好。</p>
+          <a href="https://n.yam.com/Article/20261203592952" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 2027/2/21 · 每晚 17:00–23:00</div><h5>2026 苗栗耶誕城</h5>
+          <p>苗北藝文中心拉拉熊主燈與竹南運動公園角落小夥伴區，兩處走路可到。這週末沒有市集，下一場市集是 12/19–12/20。</p>
+          <a href="https://www.businessweekly.com.tw/style/blog/3023622" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">竹南 · 草地・遊戲場</div><h5>竹南運動公園</h5><p>白天跑步、騎滑步車，傍晚直接看耶誕城亮燈。常設景點。</p></div>
+        <div class="card"><div class="when">苗栗市 · 遊戲場</div><h5>貓裏喵公園</h5><p>貓咪主題的兒童遊戲場，配巨蛋嘉年華一起去。常設景點。</p></div>
+        <div class="card"><div class="when">竹南 · 自行車道・隧道</div><h5>崎頂子母隧道</h5><p>舊鐵道改的自行車道，穿過兩座磚造隧道，路平好騎，旁邊就是海。常設景點。</p></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">頭份 · 配耶誕城</div><h5>尚順君樂飯店</h5><p>樓下有室內遊樂設施，到竹南耶誕城車程短。專案以官方公告為準。</p></div>
+        <div class="card"><div class="when">泰安 · 溫泉 × 草莓</div><h5>泰安錦水溫泉飯店</h5><p>到大湖草莓園車程不遠，採完果上山泡湯；兒童泡湯規定以官方公告為準。</p></div>
+        <div class="card"><div class="when">三義 · 樂園</div><h5>西湖渡假村 住宿</h5><p>園內有遊樂設施與大草坪，早上人少先玩；方案以官方公告為準。</p></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">12 月起 · 大湖</div><h5>大湖草莓文化館</h5><p>採完果順路看草莓產業展示，吃草莓冰淇淋。開放時間以官方公告為準。</p></div>
+        <div class="card"><div class="when">初冬 · 三義</div><h5>舊山線鐵道自行車</h5><p>上午採草莓、下午騎軌道車過隧道與鐵橋；需提前預約。</p>
+          <a href="https://www.oml-railbike.com/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">聖誕季 · 竹南</div><h5>耶誕城傍晚亮燈</h5><p>17:00 亮燈，天剛黑最好拍；燈光秀場次以官方公告為準。</p></div>
+      </div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">下週預告 · 12/12 – 12/13</p>
+  <h2 class="big">One more <span class="grad">weekend.</span></h2>
+  <div class="next">
+    <div class="card"><div class="when">新竹 · 12/12 – 12/13</div><h5>關西仙草節「仙草童樂會」</h5><p>關西鎮農會仙草加工廠，童玩、手作、卡通人物見面、關西大富翁；09:30–16:00 免費接駁車約 30 分鐘一班。</p><a href="https://news.cts.com.tw/cna/local/202611/202611243104783.html" target="_blank" rel="noopener">了解更多 ›</a></div>
+    <div class="card"><div class="when">新竹 · 12/12 – 12/13</div><h5>新竹 FUN 聖誕 第二週市集</h5><p>護城河假日市集延續，州廳與車站光雕每晚 18:00 起；時間以官方公告為準。</p><a href="https://www.beclass.com/rid=31529036b03d6498062c" target="_blank" rel="noopener">了解更多 ›</a></div>
+    <div class="card"><div class="when">台北 · 12/11 – 12/13</div><h5>台北德國聖誕市集</h5><p>圓山花博公園長廊廣場，11:00–21:00（12/13 到 20:00），捷運圓山站 1 號出口。</p><a href="https://www.myhousing.com.tw/l/l04/311243/" target="_blank" rel="noopener">了解更多 ›</a></div>
+    <div class="card"><div class="when">台北 · 12/12 週六 16:00–19:00</div><h5>臺北耶誕愛無限 耶誕音樂會</h5><p>大安森林公園露天音樂台，傍晚接著看燈飾。</p><a href="https://www.myhousing.com.tw/l/l04/311243/" target="_blank" rel="noopener">了解更多 ›</a></div>
+    <div class="card"><div class="when">桃園 · 至 12/20</div><h5>仙草嘉年華 第二週食農 DIY</h5><p>主題換成「小小土地農夫」：有機農場參觀、採菜、紅土鹹蛋 DIY，需用桃園市民卡 App 報名。</p><a href="https://wekengo.tw/event/ScyRIs/2026-xian-cao-jia-nian-hua" target="_blank" rel="noopener">了解更多 ›</a></div>
+    <div class="card"><div class="when">苗栗 · 持續中 · 天氣</div><h5>大湖草莓、耶誕城</h5><p>草莓季持續；苗栗耶誕城下一場市集在 12/19–12/20。下週天氣：12/8 起鋒面接近、東北季風增強，北部轉涼有雨，預計持續到 12/12 左右，準備室內備案。</p></div>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+  <p>資料來源 · 2026-12-04 查詢。時間與費用以官方公告為準。每週五早上自動更新。</p>
+  <ul>
+    <li><a href="https://wekengo.tw/city/hsinchu/north/weekend" target="_blank" rel="noopener">WeKenGo 新竹北區週末活動</a></li>
+    <li><a href="https://wekengo.tw/city/taoyuan/weekend" target="_blank" rel="noopener">WeKenGo 桃園週末活動</a></li>
+    <li><a href="https://wekengo.tw/city/taipei/weekend" target="_blank" rel="noopener">WeKenGo 台北週末活動</a></li>
+    <li><a href="https://wekengo.tw/christmas/2026/?city=hsinchu&amp;date=2026-12-06" target="_blank" rel="noopener">WeKenGo 新竹聖誕活動</a></li>
+    <li><a href="https://wekengo.tw/event/xhHHoC/2026-xin-zhu-fun-sheng-dan" target="_blank" rel="noopener">WeKenGo：2026 新竹 FUN 聖誕</a></li>
+    <li><a href="https://news.cts.com.tw/cts/life/202612/202612023107584.html" target="_blank" rel="noopener">華視：新竹 FUN 聖誕 12/5 登場</a></li>
+    <li><a href="https://happenhere.tw/hsinchu/christmas/" target="_blank" rel="noopener">HappenHere：新竹聖誕活動</a></li>
+    <li><a href="https://www.bigmedia.com.tw/article/1796124771401" target="_blank" rel="noopener">鉅聞天下：新竹科學節 12/5 登場</a></li>
+    <li><a href="https://www.cna.com.tw/postwrite/chi/451484" target="_blank" rel="noopener">中央社：2026 新竹城市馬拉松交管</a></li>
+    <li><a href="https://supertaste.tvbs.com.tw/travel/362624" target="_blank" rel="noopener">食尚玩家：六福村 SNOOPY 耶誕祭</a></li>
+    <li><a href="https://wekengo.tw/event/ScyRIs/2026-xian-cao-jia-nian-hua" target="_blank" rel="noopener">WeKenGo：2026 桃園仙草嘉年華</a></li>
+    <li><a href="https://wekengo.tw/event/kgBRKT/12-yue-hai-mu-sheng-dan-jie-nuan-nuan-dong-ri-sheng-dan-xiao" target="_blank" rel="noopener">WeKenGo：12 月海沐聖誕節</a></li>
+    <li><a href="https://happenhere.tw/taoyuan/christmas/" target="_blank" rel="noopener">HappenHere：桃園聖誕活動</a></li>
+    <li><a href="https://wekengo.tw/event/P9CDNM/gu-yun-xin-wan-liu-yi-qin-zi-jia-nian-hua-mian-fei-ru-chang" target="_blank" rel="noopener">WeKenGo：六藝親子嘉年華</a></li>
+    <li><a href="https://supertaste.tvbs.com.tw/pack/362751" target="_blank" rel="noopener">食尚玩家：12/1–12/6 各地活動</a></li>
+    <li><a href="https://www.myhousing.com.tw/l/l04/311243/" target="_blank" rel="noopener">台北、新北聖誕跨年親子活動整理</a></li>
+    <li><a href="https://new-reporter.com/news/335215" target="_blank" rel="noopener">新頭殼：大湖草莓季開跑</a></li>
+    <li><a href="https://n.yam.com/Article/20261203592952" target="_blank" rel="noopener">蕃新聞：苗栗市歲末藝文嘉年華</a></li>
+    <li><a href="https://www.businessweekly.com.tw/style/blog/3023622" target="_blank" rel="noopener">商業周刊：2026 苗栗耶誕城</a></li>
+    <li><a href="https://news.cts.com.tw/cna/local/202611/202611243104783.html" target="_blank" rel="noopener">華視／中央社：關西仙草節 12/12</a></li>
+    <li><a href="https://www.nownews.com/news/6897950" target="_blank" rel="noopener">NOWnews：週末天氣與下週變天（12/3）</a></li>
+    <li><a href="https://news.nextapple.com/life/20261203/5CFD2A2054FEA51DFFB3F078ABD6D9BB" target="_blank" rel="noopener">壹蘋：一週天氣預報（12/3）</a></li>
+  </ul>
+</div>
+</footer>
+</body>
+</html>
