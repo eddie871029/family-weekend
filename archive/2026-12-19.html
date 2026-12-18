@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>This Weekend｜12/19–12/20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --panel:#111113; --panel2:#1d1d1f; --ink:#f5f5f7; --muted:#86868b; --line:#2a2a2d;
+  --blue:#2997ff; --g1:#ff9a3c; --g2:#ff4f8b; --g3:#a35cff; --g4:#2997ff; --green:#30d158;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang TC","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;letter-spacing:-.01em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.slide{padding:clamp(72px,14vh,140px) 0;border-bottom:1px solid #111}
+.kicker{font-size:clamp(15px,2vw,21px);font-weight:700;color:var(--muted);margin:0 0 10px}
+.mega{font-size:clamp(52px,12vw,124px);font-weight:800;line-height:1.02;letter-spacing:-.045em;margin:0}
+.big{font-size:clamp(36px,7vw,72px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:0 0 18px}
+.grad{background:linear-gradient(90deg,var(--g1),var(--g2) 45%,var(--g3) 75%,var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad2{background:linear-gradient(90deg,#30d158,#2997ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(19px,2.6vw,28px);font-weight:600;color:var(--muted);max-width:760px;margin:22px 0 0;line-height:1.35}
+.lede b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:56px}
+.stat{background:var(--panel);border-radius:24px;padding:26px 26px 24px}
+.stat .lbl{color:var(--muted);font-size:15px;font-weight:600}
+.stat .num{font-size:clamp(38px,6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 2px}
+.stat .sub{color:var(--muted);font-size:14px}
+.foot-note{color:#6e6e73;font-size:13px;margin-top:14px}
+
+/* timeline */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:40px}
+.day{background:var(--panel);border-radius:28px;padding:30px}
+.day h3{font-size:28px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em}
+.day .theme{color:var(--muted);font-weight:600;margin:0 0 18px}
+.row{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.row time{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.tip{background:var(--panel);border-radius:22px;padding:22px 24px;color:var(--muted);font-size:16px}
+.tip b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+
+/* region switch */
+.seg{display:inline-flex;background:var(--panel2);border-radius:999px;padding:4px;gap:2px;margin:34px 0 8px;position:sticky;top:12px;z-index:5;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.seg label{padding:9px clamp(14px,3vw,26px);border-radius:999px;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer;transition:.2s}
+input[name=r]{position:absolute;opacity:0;pointer-events:none}
+#r1:checked~.seg label[for=r1],#r2:checked~.seg label[for=r2],#r3:checked~.seg label[for=r3],#r4:checked~.seg label[for=r4]{background:var(--ink);color:#000}
+.region{display:none}
+#r1:checked~#p1,#r2:checked~#p2,#r3:checked~#p3,#r4:checked~#p4{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cat{margin-top:46px}
+.cat h4{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.025em;margin:0 0 16px}
+.cat h4 span{color:var(--muted);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border-radius:24px;padding:24px;display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:scale(1.015)}
+.card .when{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--g1);text-transform:uppercase}
+.card h5{font-size:22px;font-weight:800;margin:6px 0 8px;letter-spacing:-.02em;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card p b{color:var(--ink);font-weight:600}
+.card .meta{margin-top:12px;font-size:13px;color:#6e6e73}
+.card a{margin-top:auto;padding-top:14px;color:var(--blue);text-decoration:none;font-size:15px;font-weight:600}
+.card a:hover{text-decoration:underline}
+.card.hero{background:linear-gradient(145deg,#1d1d1f,#2a1530 60%,#0f1d33)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px;margin:10px 6px 0 0}
+.badge.hot{border-color:transparent;background:var(--ink);color:#000}
+
+/* next */
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:40px}
+.next .card .when{color:var(--green)}
+footer{padding:60px 0 80px;color:#6e6e73;font-size:13px}
+footer a{color:#86868b}
+footer ul{padding-left:18px;columns:2;column-gap:32px}
+@media(max-width:600px){footer ul{columns:1}.row{grid-template-columns:62px 1fr}}
+</style>
+</head>
+<body>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">12 月 19 日 – 12 月 20 日 · 第 10 期</p>
+  <h1 class="mega">This<br><span class="grad">Weekend.</span></h1>
+  <p class="lede">入冬首波大陸冷氣團來了。<b>週六白天還算暖，下午去東興圳看波力、等亮燈；週六晚上起變天，週日躲進剛開館的縣立總圖看免費兒童劇。</b>厚外套和雨具都要帶。</p>
+  <div class="stats">
+    <div class="stat"><div class="lbl">週六</div><div class="num">24°</div><div class="sub">北部約 18–25° · 白天局部短暫雨，傍晚到晚上鋒面接近、雨變明顯</div></div>
+    <div class="stat"><div class="lbl">週日</div><div class="num">15–19°</div><div class="sub">北部白天高溫 · 清晨前後有雨、局部可能大雨，白天漸緩；入夜降到 11–12°</div></div>
+    <div class="stat"><div class="lbl">哥哥</div><div class="num">5 歲</div><div class="sub">適合：鱷魚醫生故事劇場、異國文化闖關、小車賽道</div></div>
+    <div class="stat"><div class="lbl">弟弟</div><div class="num">3 歲</div><div class="sub">適合：波力見面、泡泡派對、圖書館兒童區</div></div>
+  </div>
+  <p class="foot-note">天氣依 12/17–12/18 媒體引述中央氣象署預報，為北部整體數字，非新竹單站。最冷在週日深夜到週一清晨，新竹體感可能只有 8° 左右。出門前請再確認中央氣象署。</p>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">私房推薦</p>
+  <h2 class="big">週六追光，<span class="grad">週日躲雨。</span></h2>
+  <div class="days">
+    <div class="day">
+      <h3>週六 12/19</h3><p class="theme">異國市集 × 波力 × 東興圳亮燈</p>
+      <div class="row"><time>09:30</time><span>縣政府前廣場「國際移民日嘉年華」（09:00–15:00），趁人少先玩異國文化闖關，哥哥做燈籠或扇子</span></div>
+      <div class="row"><time>11:00</time><span>市集直接吃早午餐；下雨就縮短，改去附近室內用餐</span></div>
+      <div class="row"><time>12:15</time><span>回家，兩兄弟午睡</span></div>
+      <div class="row"><time>14:45</time><span>停體育場停車場（約 500 格），走到東興圳公園；帶外套、雨衣和水壺</span></div>
+      <div class="row"><time>15:00</time><span>主舞台「奇幻氣球樂園」，順便逛市集（14:00–20:00）</span></div>
+      <div class="row"><time>16:00</time><span><b>波力救援小英雄</b>，提早 15 分鐘卡位。下雨就改去縣立總圖 B2 看《小寶歷險記》16:00 場（15:30 前到現場候補）</span></div>
+      <div class="row"><time>17:00</time><span>泡泡夢幻派對，玩到 17:30 圳道亮燈</span></div>
+      <div class="row"><time>18:00</time><span>看完燈就收工，趕在晚上雨勢變大前到家</span></div>
+    </div>
+    <div class="day">
+      <h3>週日 12/20</h3><p class="theme">縣立總圖看戲 × 在家取暖</p>
+      <div class="row"><time>09:30</time><span>晚點出門也沒關係，直接到縣立總圖（09:00 開館），先逛 1、2 樓兒童區</span></div>
+      <div class="row"><time>10:00</time><span>到 B2 城市劇場報到；沒報到名的，這時登記現場候補</span></div>
+      <div class="row"><time>10:30</time><span><b>九歌兒童劇團《小寶歷險記》</b>，免費、3 歲以上、1 小時，兩兄弟可以一起看</span></div>
+      <div class="row"><time>11:40</time><span>挑幾本書，再去吃熱的午餐</span></div>
+      <div class="row"><time>12:45</time><span>回家午睡，外面又濕又冷，睡飽一點</span></div>
+      <div class="row"><time>15:00</time><span>兩個選擇：一位大人帶哥哥回總圖看《鱷魚醫生》（4 歲以上、1 大 1 小、需報名或候補）；弟弟在家繼續睡</span></div>
+      <div class="row"><time>16:30</time><span>在家做聖誕卡；冬至快到了，順便煮一鍋湯圓</span></div>
+      <div class="row"><time>19:00</time><span>早點洗澡上床，把週一的厚外套和毛帽先拿出來</span></div>
+    </div>
+  </div>
+  <div class="tips">
+    <div class="tip"><b>變天的時間點在週六傍晚</b>白天約 24°，晚上鋒面開始通過、雨變明顯，到週日深夜降到 11–12°。戶外行程都排在週六 18:00 前，車上多放一套乾衣服和襪子。</div>
+    <div class="tip"><b>總圖的劇可以現場候補</b>《小寶歷險記》大人小孩要各自報名。線上額滿就在開演前 30 分鐘到 B2 登記；已報名的要在開演前 5 分鐘報到，逾時名額會讓給候補。</div>
+    <div class="tip"><b>停車別跟著擠</b>東興圳旁的停 18 只有 141 格，又遇上總圖開館週末，建議直接停復興東路體育場旁停車場，約 500 格。雨太大時，先看主辦單位有沒有調整節目。</div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">分區推薦</p>
+  <h2 class="big">往哪走，<span class="grad2">都好玩。</span></h2>
+
+  <input type="radio" name="r" id="r1" checked>
+  <input type="radio" name="r" id="r2">
+  <input type="radio" name="r" id="r3">
+  <input type="radio" name="r" id="r4">
+  <div class="seg">
+    <label for="r1">新竹</label><label for="r2">桃園</label><label for="r3">台北</label><label for="r4">苗栗</label>
+  </div>
+
+  <!-- 新竹 -->
+  <div class="region" id="p1">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">12/19 – 12/20 · 免費</div><h5>新竹縣立總圖書館 開館週末</h5><p>竹北自強三路 155 號，12/18 剛正式開館，就在東興圳公園綠廊旁。<b>1、2 樓是 0–12 歲兒童閱讀空間，戶外廣場兩天有閱讀嘉年華（遊戲、食集、書市）</b>；B2 還有免費兒童劇。週二至週日 09:00–21:00。廣場活動時段與雨天調整以官方公告為準。</p><div><span class="badge hot">本週主打</span><span class="badge">室內・剛開館</span></div><a href="https://news.ltn.com.tw/news/life/breakingnews/5672971" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 週六 · 16:00–17:00 · 免費</div><h5>東興圳光藝節 波力救援小英雄</h5><p>竹北東興圳公園主舞台。15:00 奇幻氣球樂園、<b>16:00 波力、17:00 泡泡夢幻派對</b>，17:30 起亮燈到 21:30，市集 14:00–20:00。週日另有特技、光影故事劇場和魔術。遇雨是否照常以官方公告為準。</p><a href="https://dongxinglight.hchcc.gov.tw/events.html" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 16:00・12/20 10:30 · 免費 · 需報名</div><h5>九歌兒童劇團《小寶歷險記》</h5><p>縣立總圖 B2 城市劇場，<b>適合 3–12 歲</b>，演出 1 小時、每場 200 人。線上額滿可現場候補，建議開演前 30 分鐘到。</p><a href="https://wekengo.tw/event/lwWQiG/kai-guan-ju-chang-xi-lie-jiu-ge-er-tong-ju-tuan-xiao-bao-li" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/20 週日 · 15:00–16:00 · 免費 · 需報名</div><h5>故事劇場《好冷靜好冷靜的鱷魚醫生》</h5><p>縣立總圖 B2 城市劇場，4–12 歲，限 80 組（1 大 1 小），有角色扮演和小小故事創作。適合哥哥；額滿可現場候補。</p><a href="https://wekengo.tw/event/Qno5A4/kai-guan-ju-chang-xi-lie-gu-shi-ju-chang-funpark-tong-shu-xi" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 週六 · 09:00–15:00</div><h5>新竹縣國際移民日嘉年華</h5><p>縣政府前廣場，40 多個異國美食與商品攤位，六大異國文化闖關，還有泰國燈籠、印尼蠟染扇等手作。手作費用與報名以官方公告為準。</p><a href="https://newsday.tw/news/629193" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 週六 · 11:00 起</div><h5>新竹市全國客家日</h5><p>二二八和平紀念公園，客家市集、童玩、花式陀螺與趣味闖關；13:00 起舞台演出。雨天安排以官方公告為準。</p><a href="https://www.cna.com.tw/postwrite/chi/453274" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 週六 · 14:00–15:00</div><h5>親子劇場《小丑特攻隊》</h5><p>新竹文創館，城市願景展最後週末（10:00–18:00，至 12/20）。看完劇順便做一只數位風箏。入場方式以官方公告為準。</p><a href="https://n.yam.com/Article/20261215463791" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/20 · 11:00–17:00</div><h5>湖口好客文創園區 聖誕市集</h5><p>花棚下約 20 攤。薑餅屋 DIY 每人 390 元、建議 5 歲以上、需報名，場次以園區公告為準。</p><a href="https://life.tw/article/%E6%96%B0%E7%AB%B9%E6%B9%96%E5%8F%A3%E5%A5%BD%E5%AE%A2%E6%96%87%E5%89%B5%E5%9C%92%E5%8D%80%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%861219%E7%99%BB%E5%A0%B4-390%E5%85%83%E5%81%9A%E8%96%91%E9%A4%85%E5%B1%8B-3270548" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">竹北 · 溜滑梯・幼兒區</div><h5>新功公園「星際航站」</h5><p>溜滑梯、攀爬網，另有 2 歲以上幼兒遊戲區和雙人鞦韆。週六上午沒下雨就去。常設景點。</p></div>
+        <div class="card"><div class="when">竹北 · 攀爬</div><h5>十二生肖公園「黑曜星際戰艦」</h5><p>三角攀爬網、隧道和雙滑梯，哥哥會想挑戰，弟弟要大人在旁。雨後網子濕滑，先擦乾。常設景點。</p></div>
+        <div class="card"><div class="when">東區 · 大沙坑・磨石子滑梯</div><h5>新竹公園</h5><p>約 100 公尺長的共融沙坑，有幼兒專用細沙區。遊戲場沒有遮雨，下雨改去旁邊的玻璃工藝博物館。常設景點。</p></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">竹北 · 室內遊戲室</div><h5>新竹豐邑喜來登大飯店</h5><p>「喜波波」兒童遊戲室有樹屋、隧道和攀爬遊具，下雨天不出門也行；離東興圳和縣立總圖都近。專案以官方公告為準。</p><a href="https://mimigo.tw/hsinchu-family-hotel/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">湖濱 · 球池・溫水泳池</div><h5>煙波大飯店 新竹湖濱館</h5><p>有球池、迷宮遊戲區和室內溫水泳池，冷氣團週末的室內選擇。專案以官方公告為準。</p><a href="https://mimigo.tw/hsinchu-family-hotel/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">市區 · 配 FUN 聖誕</div><h5>新竹福華大飯店</h5><p>近東門市場，有球池、溜滑梯和室內泳池，晚上走去看燈很方便。專案以官方公告為準。</p><a href="https://mimigo.tw/hsinchu-family-hotel/" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">12/19 – 12/20 · 399 元 · 需報名</div><h5>關西「蜂莓好時光」</h5><p>草莓園導覽、草莓盆栽與氣泡飲 DIY、看採蜜示範，含 120 元餐食抵用券。未滿 3 歲免費但不含材料；每日限 80 人。週日又濕又冷，選週六較好。</p><a href="https://wekengo.tw/event/UHt3LW/feng-mei-hao-shi-guang-guan-xi-dong-ji-xian-ding-nong-you-ti" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 12/31 · 每晚 17:00–22:00</div><h5>新竹 FUN 聖誕燈飾</h5><p>東門城、護城河與火車站一帶，光雕 18:00 起每整點一場；假日市集 15:00–20:00（12/19、12/20 都有）。</p><a href="https://picnicstory.tw/hsinchu-christmas-2026/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 2027/1/3 · 關西</div><h5>六福村 SNOOPY 耶誕祭</h5><p>聖誕遊行與表演都在戶外，這週末天氣不穩，建議留到下週連假再看天氣。票價以官方公告為準。</p><a href="https://supertaste.tvbs.com.tw/travel/362624" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+  </div>
+
+  <!-- 桃園 -->
+  <div class="region" id="p2">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">12/18 – 12/20 · 免費入場</div><h5>桃園德國聖誕市集</h5><p>桃園藝文廣場，週六 11:00–20:00、週日 11:00–19:00。<b>德國香腸、史多倫聖誕麵包、德國選物，還有親子舞台表演</b>。戶外場地，週六白天去最剛好，傍晚前離開避開鋒面。</p><div><span class="badge hot">本週主打</span><span class="badge">聖誕市集</span></div><a href="https://wekengo.tw/event/rz8JCl/2026-de-guo-sheng-dan-shi-ji-tao-yuan-chang" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/20 · 最後週末</div><h5>桃園仙草嘉年華</h5><p>楊梅紫色仙草花海與佩佩豬裝置，最後兩天。<b>12/19 14:00–16:00 親子泡泡秀、12/20 14:00 魔術表演</b>。停楊湖路二段 718 號的官方停車場，搭免費接駁（約 15–20 分鐘一班）。</p><a href="https://applealmond.com/posts/334564" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/27 · 19:00 起 · 室內</div><h5>台茂聖誕糖果派對音樂會</h5><p>台茂購物中心 B2 糖果聖誕樹旁，週末還有聖誕老公公快閃。下雨天也能去，場次以官方公告為準。</p><a href="https://happenhere.tw/taoyuan/christmas/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 12/27 · 免費</div><h5>兒童玩具圖書館市集</h5><p>八德兒童玩具圖書館，館內有親子遊戲室和二手玩具交流。市集日期與時段以官方公告為準。</p><a href="https://wekengo.tw/event/EkHAhx/er-tong-wan-ju-tu-shu-guan-shi-ji" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 週六 · 15:00 · 需報名</div><h5>大江兒童故事屋</h5><p>中壢大江購物中心，室內說故事，限 50 人。費用以官方公告為準。</p><a href="https://wekengo.tw/event/rcTPCl/da-jiang-mao-xian-qi-yu-ji-thesoundofwarmth-er-tong-gu-shi-w" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/20 · 市集 11:00–18:00</div><h5>富岡鐵道藝術生活節</h5><p>富岡火車站前廣場，最後週末。愛火車的孩子可以順遊仙草花海一起排。</p><a href="https://wekengo.tw/event/3yFHWp/2026-tao-yuan-fu-gang-tie-dao-yi-shu-sheng-huo-jie" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">國二橋下 · 有遮蔽</div><h5>兒童冒險公園</h5><p>高架橋下不怕雨，有磨石子溜滑梯、攀爬、鞦韆和彈珠台，是這週末少數能玩的戶外遊戲場。常設景點。</p><a href="https://dramastory2019.com/playgroundtop/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">國三橋下 · 有遮蔽</div><h5>舞動園區</h5><p>橋下遮蔽的攀爬繩網和旋轉盤，哥哥可以好好放電。橋下風大，外套別脫。常設景點。</p><a href="https://dramastory2019.com/playgroundtop/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">新屋 · 沙坑・雙滑梯</div><h5>頭洲魅力公園</h5><p>繩索滑軌、怪手挖沙、雙道溜滑梯和鞦韆。週六上午先去玩。常設景點。</p><a href="https://dramastory2019.com/playgroundtop/" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">龍潭 · 球池・攀爬網</div><h5>名人堂花園大飯店</h5><p>史努比主題房、蜂巢爬梯、海洋球池和棒球打擊室，大多在室內。專案以官方公告為準。</p><a href="https://vivianguide.tw/taoyuan-hotels/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">龍潭 · 溫水泳池</div><h5>渴望會館</h5><p>室內溫水游泳池、兒童戲水池和球池，冷天也能玩水。專案以官方公告為準。</p><a href="https://vivianguide.tw/taoyuan-hotels/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">龍潭 · 室內球池滑梯</div><h5>悅華大飯店</h5><p>室內有球池溜滑梯；戶外旋轉木馬、摩天輪遇雨會暫停，選週六入住較好。專案以官方公告為準。</p><a href="https://vivianguide.tw/taoyuan-hotels/" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">至 12/20 · 楊梅</div><h5>仙草花海 最後兩天</h5><p>週六上午雨最少、光線也好；週日土地濕滑，記得穿雨鞋。</p><a href="https://applealmond.com/posts/334564" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 2027/1/3 · 青埔</div><h5>華泰名品城飄雪聖誕村</h5><p>飄雪秀 16:30–20:00，12/19 起到 12/25 還有聖誕馬戲遊行。時間以官方公告為準。</p><a href="https://happenhere.tw/taoyuan/christmas/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">冬天雨季 · 青埔 · 室內</div><h5>桃園市兒童美術館</h5><p>又濕又冷的週日最適合。09:30–17:00、週二休館；18 歲以下免費，全票 100 元。當期展覽以官網為準。</p><a href="https://gofunit.com/%E6%A1%83%E5%9C%92%E5%B8%82%E5%85%92%E7%AB%A5%E7%BE%8E%E8%A1%93%E9%A4%A8/" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+  </div>
+
+  <!-- 台北 -->
+  <div class="region" id="p3">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">12/17 – 2027/3/1 · 10:00–18:00</div><h5>TOMICA & PLARAIL 交通慶典</h5><p>中正紀念堂一展廳，12/17 剛開展，首度來台。<b>巨型賽道、鐵道大場景，有小汽車和火車試玩區</b>；組車、彩繪等 5 項體驗另外付費。現場單人票 300 元，幼兒票規定以官方公告為準；17:00 停止入場，<b>嬰兒車不能進展場</b>。</p><div><span class="badge hot">本週主打</span><span class="badge">室內・小車迷</span></div><a href="https://wekengo.tw/event/LRUopH/tomicaplarail-jiao-tong-qing-dian" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/20 · 10:30、14:30</div><h5>如果兒童劇團《我是馬小克》</h5><p>D.D.Box 劇場，建議 3 歲以上，票價 700–1,000 元，0 歲起就要持票。</p><a href="https://n.yam.com/Article/20261127719525" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 14:30、18:30・12/20 10:30、14:30</div><h5>《阿卡的兒歌大冒險》時光旅行篇</h5><p>誠品表演廳，建議 3 歲以上，票價 600–1,200 元。兒歌為主，可以跟著唱跳。</p><a href="https://n.yam.com/Article/20261127719525" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/20 · 付費</div><h5>巧虎耶誕 SPECSHOW</h5><p>市政大樓親子劇場，週六 11:00、15:00、19:30，週日 11:00、15:00；票價 600–3,500 元，一人一票。餘票以售票頁為準。</p><a href="https://n.yam.com/Article/20261127719525" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/20 · 免費入場</div><h5>北流耶誕小鎮</h5><p>臺北流行音樂中心，兒童當攤主的「小老闆二手市集」13:00–19:00，還有踢踏打擊秀和闖關。多在戶外，週六白天去較好。</p><a href="https://tw.news.yahoo.com/2026%E5%8C%97%E6%B5%81%E8%80%B6%E8%AA%95%E5%B0%8F%E9%8E%AE12-19%E7%99%BB%E5%A0%B4-%E6%89%93%E9%80%A0%E5%85%A8%E9%BD%A1%E8%80%B6%E8%AA%95%E6%B4%BE%E5%B0%8D-065800140.html" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">中山 · 大沙坑有遮陽棚</div><h5>新生公園 地球旅行遊戲場</h5><p>塔台溜滑梯、繩網攀爬，還能看飛機起降。常設景點。</p><a href="https://travel.yam.com/article/139900" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">南港 · 火車主題</div><h5>南興公園</h5><p>飛天火車造型遊具，和交通慶典是同一天的好搭配。常設景點。</p><a href="https://travel.yam.com/article/139900" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">內湖 · 消防車主題</div><h5>湖山六號公園</h5><p>消防車遊具和消防高塔滑梯，園內有涼亭可休息。常設景點。</p><a href="https://travel.yam.com/article/139900" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">中山 · 室內備案</div><h5>台北晶華酒店</h5><p>市中心，有兒童設施與泳池，隔天看兒童劇不用趕。設施以官方公告為準。</p></div>
+        <div class="card"><div class="when">北投 · 溫泉</div><h5>北投麗禧溫泉酒店</h5><p>冷氣團週末正適合泡湯；兒童泡湯規定以官方公告為準。</p></div>
+        <div class="card"><div class="when">板橋 · 配新北耶誕城</div><h5>板橋凱撒大飯店</h5><p>就在板橋車站旁，看完燈走路回房。週日 14:00–22:00 有耶誕平安晚會，附近人多。專案以官方公告為準。</p></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">冬季 · 北投 · 免費</div><h5>北投溫泉博物館</h5><p>百年磚造浴場，週二至週日 10:00–18:00，室內逛完再去吃碗熱湯麵。</p><a href="https://supertaste.tvbs.com.tw/travel/359129" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 2027/1/1 · 每晚 17:00–22:00</div><h5>臺北耶誕愛無限</h5><p>大安森林公園與捷運站陽光大廳的聖誕燈飾，下雨就看車站裡的。</p><a href="https://www.myhousing.com.tw/l/l04/311243/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">雨天備案 · 士林 · 室內</div><h5>國立臺灣科學教育館</h5><p>週末 09:00–18:00，5 樓有科學遊戲區、3 樓有動手做。票價以官方公告為準。</p><a href="https://supertaste.tvbs.com.tw/travel/359129" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+  </div>
+
+  <!-- 苗栗 -->
+  <div class="region" id="p4">
+    <div class="cat"><h4>活動・展覽 <span>Events</span></h4>
+      <div class="cards">
+        <div class="card hero"><div class="when">12/19 – 12/20 · 09:00–16:00 · 免費</div><h5>獅潭仙草花節 最後週末</h5><p>獅潭鄉仙草花海，山谷裡的紫色花田。<b>苗栗火車站前站有免費接駁，約 20 分鐘一班、單趟約 30 分鐘</b>，去程 08:00–14:00、回程 10:30–16:50。週六上午去最好，週日山區又濕又冷。</p><div><span class="badge hot">本週主打</span><span class="badge">花海・最後兩天</span></div><a href="https://www.linego.me/news/6801" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 – 12/20 · 市集 15:00–21:00</div><h5>苗栗耶誕城 文創親子市集</h5><p>苗北藝文中心與竹南運動公園。<b>拉拉熊與角落小夥伴燈區 17:00 亮燈</b>，拉拉熊主燈秀 18:00 起每小時一場。週六看完 18:00 那場就走。</p><a href="https://www.gliserland.com/12-19%E3%80%8112-20-%E8%8B%97%E6%A0%97%E9%80%B1%E6%9C%AB%E6%B4%BB%E5%8B%95%E6%8E%A8%E8%96%A6%EF%BD%9C2026%E7%8D%85%E6%BD%AD%E4%BB%99%E8%8D%89%E8%8A%B1%E7%AF%80%E3%80%81%E6%8B%89%E6%8B%89%E7%86%8A/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 12/27 · 室內</div><h5>尚順 甜圈耶誕慶典</h5><p>頭份尚順購物中心，12/19 14:00 旋轉木馬前有耶誕戰鬥陀螺挑戰賽。參加方式以官方公告為準。</p><a href="https://enews.tw/article/1266843" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">12/19 週六 · 09:30–11:30 · 600 元</div><h5>耶誕手作 繪繪薑餅人</h5><p>苗北藝文中心 B1，課程 300＋材料 300 元，需事先報名繳費。適齡以官方公告為準。</p><a href="https://www.gliserland.com/12-19%E3%80%8112-20-%E8%8B%97%E6%A0%97%E9%80%B1%E6%9C%AB%E6%B4%BB%E5%8B%95%E6%8E%A8%E8%96%A6%EF%BD%9C2026%E7%8D%85%E6%BD%AD%E4%BB%99%E8%8D%89%E8%8A%B1%E7%AF%80%E3%80%81%E6%8B%89%E6%8B%89%E7%86%8A/" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>公園 <span>Parks</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">苗栗市 · 溜滑梯</div><h5>貓裏喵親子公園</h5><p>大型貓咪造型溜滑梯與遊具，去獅潭搭接駁前後順路放電。常設景點。</p></div>
+        <div class="card"><div class="when">竹南 · 草地・滑步車</div><h5>竹南運動公園</h5><p>平坦步道和大草地，週六傍晚先跑一跑，天黑直接看耶誕城。常設景點。</p></div>
+        <div class="card"><div class="when">頭份 · 室內樂園</div><h5>尚順育樂世界</h5><p>下雨天的公園替代方案：旋轉木馬、球池，80–90 公分起多項設施能玩。現場票 699 元，90 公分以下免費，優惠以官方公告為準。</p><a href="https://vocus.cc/article/6ae6c776fd89780001bffff5" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>親子住宿 <span>Stay</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">頭份 · 空橋接室內樂園</div><h5>尚順君樂飯店</h5><p>空橋直通尚順育樂世界，下雨不用出門。專案以官方公告為準。</p><a href="https://bobbytravel.tw/miaoli-family-hotels/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">三義 · 溜滑梯・球池</div><h5>F Hotel 三義館</h5><p>館內有溜滑梯和兒童球池，到勝興車站約 10 分鐘車程。專案以官方公告為準。</p><a href="https://bobbytravel.tw/miaoli-family-hotels/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">苑裡 · 溫泉</div><h5>享沐時光莊園渡假酒店</h5><p>有溫泉、泳池和簡易遊戲室，冷氣團週末很適合。專案以官方公告為準。</p><a href="https://bobbytravel.tw/miaoli-family-hotels/" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+    <div class="cat"><h4>季節景點 <span>Season</span></h4>
+      <div class="cards">
+        <div class="card"><div class="when">至 2027/4/30 · 大湖</div><h5>大湖草莓季</h5><p>選有棚架的高架草莓園，小雨也能採。週六上午優先；出發前先電話確認開放與果量。</p><a href="https://new-reporter.com/news/335215" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">至 2027/3/31 · 泰安</div><h5>泰安溫泉・甜柿季</h5><p>冷氣團來了，泡湯正是時候。山區雨後路滑，週日上山請先看路況。</p><a href="https://wekengo.tw/event/DhipPs/20252026-quan-shi-yuan-wei-tai-an-wen-quan-ji-tian-shi-tui-g" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">聖誕季 · 竹南</div><h5>耶誕城傍晚亮燈</h5><p>燈區每天 17:00–23:00，展到 2027/2/21。這週末太冷的話，改天再來也不遲。</p><a href="https://www.gliserland.com/12-19%E3%80%8112-20-%E8%8B%97%E6%A0%97%E9%80%B1%E6%9C%AB%E6%B4%BB%E5%8B%95%E6%8E%A8%E8%96%A6%EF%BD%9C2026%E7%8D%85%E6%BD%AD%E4%BB%99%E8%8D%89%E8%8A%B1%E7%AF%80%E3%80%81%E6%8B%89%E6%8B%89%E7%86%8A/" target="_blank" rel="noopener">了解更多 ›</a></div>
+      </div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap">
+  <p class="kicker">下週預告 · 12/25 – 12/27 三天連假</p>
+  <h2 class="big">One more <span class="grad">weekend.</span></h2>
+  <div class="next">
+        <div class="card"><div class="when">新竹 · 12/25 – 12/27</div><h5>東興圳 光影聖誕市集</h5><p>光藝節最後三天，市集 12/25、12/26 15:00–20:00，12/27 13:00–18:00。舞台節目陸續公布。</p><a href="https://n.yam.com/Article/20261210899996" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">新竹 · 12/25 – 12/27</div><h5>FUN 聖誕 最後一波市集</h5><p>護城河畔 15:00–20:00；12/25 有「Jazz 好時光」聖誕晚會，地點以官方公告為準。</p><a href="https://picnicstory.tw/hsinchu-christmas-2026/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">桃園 · 12/25</div><h5>台茂聖誕煙火秀</h5><p>台茂購物中心戶外 19:45 起；時間與觀賞區以官方公告為準。</p><a href="https://happenhere.tw/taoyuan/christmas/" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">台北 · 12/25 – 12/27 · 先訂票</div><h5>《白雪的奇幻邀請函》</h5><p>水源劇場，2 歲以上就能看的親子音樂演出。12/25 19:00，12/26 14:30、19:00，12/27 10:30、14:30；票價 900–2,200 元。</p><a href="https://n.yam.com/Article/20261127719525" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">苗栗 · 12/26 – 12/27</div><h5>耶誕城「苗栗 CHILL & FUN」</h5><p>13:00–18:00，YOYO 哥哥姊姊帶動唱、手作坊和闖關集點。晚上有演唱會，帶小小孩下午看完就走。</p><a href="https://news.ltn.com.tw/news/Miaoli/breakingnews/5665454" target="_blank" rel="noopener">了解更多 ›</a></div>
+        <div class="card"><div class="when">天氣 · 三天連假</div><h5>冷空氣先退再來</h5><p>12/22 起回溫、雨變少；12/24 東北季風再增強，北部轉涼、有短暫雨。12/27 預報還沒出來，週四再確認一次。</p></div>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+  <p>資料來源 · 2026-12-18 查詢。時間與費用以官方公告為準。每週五早上自動更新。</p>
+  <ul>
+    <li><a href="https://news.ltn.com.tw/news/life/breakingnews/5672971" target="_blank" rel="noopener">自由時報：新竹縣立總圖 12/18 開館活動</a></li>
+    <li><a href="https://wekengo.tw/event/lwWQiG/kai-guan-ju-chang-xi-lie-jiu-ge-er-tong-ju-tuan-xiao-bao-li" target="_blank" rel="noopener">WeKenGo：《小寶歷險記》</a></li>
+    <li><a href="https://wekengo.tw/event/Qno5A4/kai-guan-ju-chang-xi-lie-gu-shi-ju-chang-funpark-tong-shu-xi" target="_blank" rel="noopener">WeKenGo：《鱷魚醫生》故事劇場</a></li>
+    <li><a href="https://dongxinglight.hchcc.gov.tw/events.html" target="_blank" rel="noopener">東興圳光藝節官網節目表</a></li>
+    <li><a href="https://n.yam.com/Article/20261210899996" target="_blank" rel="noopener">蕃新聞：東興圳光藝節交通與市集</a></li>
+    <li><a href="https://newsday.tw/news/629193" target="_blank" rel="noopener">好視新聞網：國際移民日嘉年華</a></li>
+    <li><a href="https://www.cna.com.tw/postwrite/chi/453274" target="_blank" rel="noopener">中央社訊息平台：新竹市全國客家日</a></li>
+    <li><a href="https://n.yam.com/Article/20261215463791" target="_blank" rel="noopener">蕃新聞：新竹市城市願景展</a></li>
+    <li><a href="https://life.tw/article/%E6%96%B0%E7%AB%B9%E6%B9%96%E5%8F%A3%E5%A5%BD%E5%AE%A2%E6%96%87%E5%89%B5%E5%9C%92%E5%8D%80%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%861219%E7%99%BB%E5%A0%B4-390%E5%85%83%E5%81%9A%E8%96%91%E9%A4%85%E5%B1%8B-3270548" target="_blank" rel="noopener">LIFE 生活網：湖口聖誕市集</a></li>
+    <li><a href="https://picnicstory.tw/hsinchu-christmas-2026/" target="_blank" rel="noopener">新竹聖誕節活動整理</a></li>
+    <li><a href="https://wekengo.tw/event/UHt3LW/feng-mei-hao-shi-guang-guan-xi-dong-ji-xian-ding-nong-you-ti" target="_blank" rel="noopener">WeKenGo：關西蜂莓好時光</a></li>
+    <li><a href="https://wekengo.tw/event/rz8JCl/2026-de-guo-sheng-dan-shi-ji-tao-yuan-chang" target="_blank" rel="noopener">WeKenGo：桃園德國聖誕市集</a></li>
+    <li><a href="https://applealmond.com/posts/334564" target="_blank" rel="noopener">蘋果仁：桃園仙草嘉年華</a></li>
+    <li><a href="https://happenhere.tw/taoyuan/christmas/" target="_blank" rel="noopener">桃園聖誕節活動整理</a></li>
+    <li><a href="https://dramastory2019.com/playgroundtop/" target="_blank" rel="noopener">桃園特色公園整理</a></li>
+    <li><a href="https://vivianguide.tw/taoyuan-hotels/" target="_blank" rel="noopener">桃園飯店整理</a></li>
+    <li><a href="https://wekengo.tw/event/LRUopH/tomicaplarail-jiao-tong-qing-dian" target="_blank" rel="noopener">WeKenGo：TOMICA & PLARAIL 交通慶典</a></li>
+    <li><a href="https://www.mirrormedia.mg/external/mnews_20261117nm014" target="_blank" rel="noopener">鏡週刊：交通慶典展區介紹</a></li>
+    <li><a href="https://n.yam.com/Article/20261127719525" target="_blank" rel="noopener">蕃新聞：聖誕親子劇團檔期</a></li>
+    <li><a href="https://tw.news.yahoo.com/2026%E5%8C%97%E6%B5%81%E8%80%B6%E8%AA%95%E5%B0%8F%E9%8E%AE12-19%E7%99%BB%E5%A0%B4-%E6%89%93%E9%80%A0%E5%85%A8%E9%BD%A1%E8%80%B6%E8%AA%95%E6%B4%BE%E5%B0%8D-065800140.html" target="_blank" rel="noopener">Yahoo 新聞：北流耶誕小鎮</a></li>
+    <li><a href="https://travel.yam.com/article/139900" target="_blank" rel="noopener">輕旅行：台北免費遊戲場</a></li>
+    <li><a href="https://supertaste.tvbs.com.tw/travel/359129" target="_blank" rel="noopener">食尚玩家：六都室內景點</a></li>
+    <li><a href="https://www.gliserland.com/12-19%E3%80%8112-20-%E8%8B%97%E6%A0%97%E9%80%B1%E6%9C%AB%E6%B4%BB%E5%8B%95%E6%8E%A8%E8%96%A6%EF%BD%9C2026%E7%8D%85%E6%BD%AD%E4%BB%99%E8%8D%89%E8%8A%B1%E7%AF%80%E3%80%81%E6%8B%89%E6%8B%89%E7%86%8A/" target="_blank" rel="noopener">苗栗週末活動 12/19–12/20</a></li>
+    <li><a href="https://www.linego.me/news/6801" target="_blank" rel="noopener">LINE GO：苗栗本週活動與接駁</a></li>
+    <li><a href="https://news.ltn.com.tw/news/Miaoli/breakingnews/5665454" target="_blank" rel="noopener">自由時報：苗栗耶誕城 12/24–12/27</a></li>
+    <li><a href="https://vocus.cc/article/6ae6c776fd89780001bffff5" target="_blank" rel="noopener">尚順育樂世界攻略</a></li>
+    <li><a href="https://bobbytravel.tw/miaoli-family-hotels/" target="_blank" rel="noopener">苗栗親子飯店整理</a></li>
+    <li><a href="https://mimigo.tw/hsinchu-family-hotel/" target="_blank" rel="noopener">新竹親子飯店整理</a></li>
+    <li><a href="https://www.chinatimes.com/realtimenews/20261217005186-260405" target="_blank" rel="noopener">中時新聞網：週末冷氣團預報</a></li>
+    <li><a href="https://www.ettoday.net/news/20261218/3290742.htm" target="_blank" rel="noopener">ETtoday：12/18 天氣預報</a></li>
+    <li><a href="https://www.businesstoday.com.tw/article/category/183030/post/202612170010/" target="_blank" rel="noopener">今周刊：10 日天氣預報</a></li>
+    <li><a href="https://www.nownews.com/news/6901722" target="_blank" rel="noopener">NOWnews：12/18 天氣預報</a></li>
+  </ul>
+</div>
+</footer>
+</body>
+</html>
